@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Online Examination System - practice and take timed MCQ examinations.">
+  <title>Examly | Online Examination System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Examly home"><span class="brand-mark">E</span><span>examly</span></a>
+    <div class="topbar-right"><span class="secure-dot"></span><span>Online Examination Portal</span></div>
+  </header>
+
+  <main class="app-shell">
+    <section id="welcomeView" class="welcome-layout">
+      <div class="welcome-copy">
+        <p class="eyebrow">YOUR KNOWLEDGE, YOUR FUTURE</p>
+        <h1>Learn. Prepare.<br><span>Prove yourself.</span></h1>
+        <p class="intro">Take your examination in a focused, simple and secure online environment. Read each question carefully and manage your time wisely.</p>
+        <div class="feature-row">
+          <div class="feature-icon">◷</div><div><strong>Timed examination</strong><small>Keep track of your remaining time</small></div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon">✓</div><div><strong>Instant results</strong><small>See your score as soon as you finish</small></div>
+        </div>
+      </div>
+
+      <div class="panel login-panel">
+        <div class="panel-heading">
+          <span class="mini-label">STUDENT PORTAL</span>
+          <h2>Welcome back!</h2>
+          <p>Enter your details to start your examination.</p>
+        </div>
+        <form id="loginForm" novalidate>
+          <label for="studentName">Full name</label>
+          <input id="studentName" name="studentName" type="text" placeholder="e.g. Vaibhav Rawat" maxlength="60" autocomplete="name" required>
+          <label for="rollNumber">Roll number</label>
+          <input id="rollNumber" name="rollNumber" type="text" placeholder="e.g. 240000101" maxlength="30" required>
+          <label for="subjectSelect">Choose examination</label>
+          <select id="subjectSelect" name="subject">
+            <option value="general">General Computer Science</option>
+            <option value="web">Web Development Basics</option>
+            <option value="programming">Programming Fundamentals</option>
+          </select>
+          <p id="loginError" class="error-message" role="alert"></p>
+          <button class="primary-btn full-btn" type="submit">Continue to instructions <span>→</span></button>
+        </form>
+        <p class="login-foot">By continuing, you agree to follow the examination guidelines.</p>
+      </div>
+    </section>
+
+    <section id="instructionsView" class="narrow-view hidden">
+      <div class="panel instruction-panel">
+        <div class="section-kicker">BEFORE YOU BEGIN</div>
+        <h2>Examination instructions</h2>
+        <p class="muted">Please read the instructions carefully before starting.</p>
+        <div class="exam-summary">
+          <div><small>EXAMINATION</small><strong id="instructionSubject">General Computer Science</strong></div>
+          <div><small>DURATION</small><strong>15 minutes</strong></div>
+          <div><small>TOTAL QUESTIONS</small><strong id="instructionCount">10</strong></div>
+          <div><small>MARKS</small><strong id="instructionMarks">10</strong></div>
+        </div>
+        <ul class="instruction-list">
+          <li>Each question carries 1 mark. There is no negative marking.</li>
+          <li>Select one option for each multiple-choice question.</li>
+          <li>Use Next and Previous to move between questions.</li>
+          <li>You can change your answers any time before submission.</li>
+          <li>The examination will be submitted automatically when the timer reaches zero.</li>
+          <li>Do not refresh or close the browser during the examination.</li>
+        </ul>
+        <div class="notice"><strong>Note:</strong> This is a demonstration project. It runs in your browser and does not provide server-side exam security.</div>
+        <div class="button-row">
+          <button id="backToLogin" class="secondary-btn" type="button">← Back</button>
+          <button id="startExamBtn" class="primary-btn" type="button">Start examination <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="examView" class="hidden">
+      <div class="exam-header">
+        <div><p class="section-kicker">EXAMINATION IN PROGRESS</p><h2 id="examTitle">General Computer Science</h2><p class="muted" id="candidateLabel"></p></div>
+        <div class="timer-card"><span class="timer-icon">◷</span><div><small>TIME REMAINING</small><strong id="timer">15:00</strong></div></div>
+      </div>
+      <div class="exam-progress"><div class="progress-track"><div id="progressFill" class="progress-fill"></div></div><span id="progressText">Question 1 of 10</span></div>
+      <div class="exam-layout">
+        <article class="panel question-panel">
+          <div class="question-top"><span id="questionNumber" class="question-count">QUESTION 01</span><span class="mark-pill">1 MARK</span></div>
+          <h3 id="questionText">Question text appears here</h3>
+          <div id="optionsContainer" class="options-list"></div>
+          <div class="question-actions">
+            <button id="previousBtn" class="secondary-btn" type="button">← Previous</button>
+            <button id="nextBtn" class="primary-btn" type="button">Next question →</button>
+          </div>
+        </article>
+        <aside class="panel palette-panel">
+          <h3>Question palette</h3>
+          <p class="muted small">Select a number to jump to that question.</p>
+          <div id="questionPalette" class="question-palette"></div>
+          <div class="palette-legend">
+            <span><i class="legend-box answered"></i>Answered</span>
+            <span><i class="legend-box current"></i>Current</span>
+            <span><i class="legend-box"></i>Not answered</span>
+          </div>
+          <div class="palette-bottom"><div><strong id="answeredCount">0</strong><small>Answered</small></div><div><strong id="remainingCount">10</strong><small>Remaining</small></div></div>
+          <button id="submitExamBtn" class="submit-btn" type="button">Submit examination</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultView" class="narrow-view hidden">
+      <div class="panel result-panel">
+        <div class="result-icon" id="resultIcon">✓</div>
+        <p class="section-kicker">EXAMINATION COMPLETED</p>
+        <h2 id="resultHeading">Your result is ready!</h2>
+        <p class="muted" id="resultCandidate"></p>
+        <div class="score-circle"><div><strong id="scoreValue">0/10</strong><small>YOUR SCORE</small></div></div>
+        <div class="result-stats">
+          <div><strong id="correctValue">0</strong><small>Correct</small></div>
+          <div><strong id="wrongValue">0</strong><small>Incorrect</small></div>
+          <div><strong id="percentageValue">0%</strong><small>Percentage</small></div>
+        </div>
+        <div id="resultStatus" class="result-status">Keep practicing!</div>
+        <div class="result-actions">
+          <button id="reviewBtn" class="secondary-btn" type="button">Review answers</button>
+          <button id="newExamBtn" class="primary-btn" type="button">Back to home</button>
+        </div>
+      </div>
+      <div id="reviewPanel" class="panel review-panel hidden">
+        <h3>Answer review</h3>
+        <div id="reviewList"></div>
+      </div>
+      <div class="panel history-panel">
+        <div class="history-heading"><div><h3>Recent results</h3><p class="muted small">Saved on this browser only.</p></div><button id="clearHistoryBtn" class="text-btn" type="button">Clear history</button></div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>© <span id="year"></span> Examly</span><span>Online Examination System · Student Project</span></footer>
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card"><div class="modal-symbol">?</div><h3 id="modalTitle">Submit your examination?</h3><p id="modalMessage">Are you sure you want to submit?</p><div class="button-row"><button id="cancelSubmit" class="secondary-btn" type="button">Continue exam</button><button id="confirmSubmit" class="primary-btn" type="button">Yes, submit</button></div></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
